@@ -1,0 +1,17 @@
+id: easylauncher-manifests.smoke
+name: Fresh-install hub catalog
+kind: e2e
+targets: [mac]
+on: [push:main]
+runner:
+  adapter: generic
+  tap: true
+  command: |
+    echo 'TAP version 13'
+    echo '1..1'
+    if jq -es 'length == 1 and (.[0] | .schema == 1 and (.name | type == "string") and (.projects | type == "array"))' hub.json >/dev/null; then
+      echo 'ok 1 - hub.json has schema 1, a string name and a projects array'
+    else
+      echo 'not ok 1 - hub.json has schema 1, a string name and a projects array'
+      exit 1
+    fi
